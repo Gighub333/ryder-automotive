@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ryder Automotive and Detailing — Auto Repair, Detailing & Polishing, Victoria BC</title>
+<meta name="description" content="Auto repair, detailing, and polishing on Esquimalt Road, Victoria BC. We'll get you riding with ease of mind. Call (250) 472-7433." />
+<meta name="theme-color" content="#f5a623" />
+
+<meta property="og:title" content="Ryder Automotive and Detailing — Victoria BC" />
+<meta property="og:description" content="Auto repair, detailing, and polishing. We'll get you riding with ease of mind. Call (250) 472-7433." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+:root {
+  --ink: #1a1a1a;
+  --ink-soft: #2a2a2a;
+  --yellow: #f5c029;
+  --yellow-warm: #f5a623;
+  --orange-deep: #d68820;
+  --cream: #fff8e7;
+  --bone: #fdf5e2;
+  --line: rgba(26,26,26,0.15);
+  --shadow: 0 2px 0 rgba(0,0,0,0.12), 0 12px 32px rgba(26,26,26,0.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+.display { font-family: 'Bungee', 'Oswald', sans-serif; letter-spacing: 0.01em; }
+
+/* ===== Checkered flag pattern (reusable) ===== */
+.checker-strip {
+  height: 32px;
+  background-image:
+    linear-gradient(45deg, var(--ink) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--ink) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--ink) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--ink) 75%);
+  background-size: 32px 32px;
+  background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+  background-color: var(--cream);
+}
+
+/* ===== Top utility bar ===== */
+.utility {
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 0.85rem;
+  padding: 0.55rem 1rem;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.utility a { color: var(--yellow); text-decoration: none; }
+.utility a:hover { color: var(--cream); }
+.utility .sep { margin: 0 0.75rem; opacity: 0.5; }
+
+/* ===== Header ===== */
+header {
+  background: var(--cream);
+  border-bottom: 3px solid var(--ink);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+.brand {
+  font-family: 'Bungee', sans-serif;
+  font-size: 1.5rem;
+  color: var(--ink);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  line-height: 1;
+}
+.brand-flag {
+  display: inline-block;
+  width: 42px;
+  height: 42px;
+  background-image:
+    linear-gradient(45deg, var(--ink) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--ink) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--ink) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--ink) 75%);
+  background-size: 14px 14px;
+  background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+  background-color: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  transform: skew(-8deg);
+  flex-shrink: 0;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+.brand-text .top { font-size: 1.05rem; }
+.brand-text .bot { font-size: 0.7rem; color: var(--orange-deep); margin-top: 4px; letter-spacing: 0.1em; }
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.75rem;
+}
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  transition: color 0.15s;
+  position: relative;
+}
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--orange-deep);
+  transition: width 0.2s;
+}
+nav a:hover::after { width: 100%; }
+
+.cta-call {
+  background: var(--ink);
+  color: var(--yellow);
+  padding: 0.7rem 1.2rem;
+  border-radius: 3px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  border: 2px solid var(--ink);
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.cta-call:hover { background: var(--yellow); color: var(--ink); }
+
+/* ===== Hero ===== */
+.hero {
+  background: linear-gradient(135deg, var(--yellow) 0%, var(--yellow-warm) 60%, var(--orange-deep) 100%);
+  color: var(--ink);
+  padding: 4.5rem 1.5rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -80px;
+  width: 500px;
+  height: 500px;
+  background-image:
+    linear-gradient(45deg, var(--ink) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--ink) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--ink) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--ink) 75%);
+  background-size: 50px 50px;
+  background-position: 0 0, 0 25px, 25px -25px, -25px 0;
+  background-color: transparent;
+  opacity: 0.18;
+  transform: rotate(-12deg) skew(-5deg);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.18), transparent 50%);
+  pointer-events: none;
+}
+.hero-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.hero-eyebrow {
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  color: var(--ink);
+  background: var(--cream);
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.hero h1 {
+  font-family: 'Bungee', sans-serif;
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  line-height: 0.95;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  max-width: 900px;
+  text-shadow: 4px 4px 0 rgba(255,255,255,0.4);
+}
+.hero h1 .stack { display: block; }
+.hero h1 .cream-stroke {
+  -webkit-text-stroke: 2px var(--ink);
+  color: var(--cream);
+  text-shadow: 4px 4px 0 var(--ink);
+}
+.hero-sub {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin-bottom: 2.25rem;
+  max-width: 620px;
+}
+.hero-tagline {
+  font-family: 'Oswald', sans-serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin-bottom: 2rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--ink);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+.btn-primary, .btn-secondary {
+  display: inline-block;
+  padding: 1rem 1.7rem;
+  border-radius: 3px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  transition: all 0.15s;
+  border: 3px solid var(--ink);
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--yellow);
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+}
+.btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 rgba(0,0,0,0.25); }
+.btn-secondary {
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+}
+.btn-secondary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 rgba(0,0,0,0.25); }
+
+.hero-meta {
+  margin-top: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  padding-top: 2rem;
+  border-top: 2px dashed rgba(26,26,26,0.25);
+}
+.meta-item { display: flex; flex-direction: column; gap: 0.25rem; }
+.meta-label {
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0.75;
+}
+.meta-value { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+
+/* ===== Section base ===== */
+section.container {
+  padding: 5rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.section-eyebrow {
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  color: var(--orange-deep);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: 'Bungee', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+  max-width: 750px;
+}
+.section-intro {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 650px;
+  margin-bottom: 3rem;
+}
+
+/* ===== Services grid ===== */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.5rem;
+}
+.service-card {
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 4px;
+  padding: 1.75rem 1.5rem;
+  transition: all 0.2s;
+  position: relative;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.service-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 var(--ink);
+  background: var(--yellow);
+}
+.service-num {
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: var(--orange-deep);
+}
+.service-card h3 {
+  font-family: 'Bungee', sans-serif;
+  font-size: 1.3rem;
+  margin: 0.5rem 0 0.75rem;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.service-card p {
+  font-size: 0.97rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* ===== Why us band (dark) ===== */
+.band {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 5rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.band::before {
+  content: '';
+  position: absolute;
+  bottom: -100px;
+  left: -100px;
+  width: 400px;
+  height: 400px;
+  background-image:
+    linear-gradient(45deg, var(--yellow) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--yellow) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--yellow) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--yellow) 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 0 20px, 20px -20px, -20px 0;
+  opacity: 0.1;
+  transform: rotate(15deg);
+  pointer-events: none;
+}
+.band-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+  position: relative;
+}
+.band .section-eyebrow { color: var(--yellow); }
+.band .section-title { color: var(--cream); }
+.band .section-intro { color: rgba(253,245,226,0.8); }
+
+.values-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.values-list li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.value-mark {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  background: var(--yellow);
+  color: var(--ink);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bungee', sans-serif;
+  font-size: 1.1rem;
+  border: 2px solid var(--yellow);
+}
+.value-text strong {
+  display: block;
+  font-family: 'Bungee', sans-serif;
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+  color: var(--cream);
+}
+.value-text span { color: rgba(253,245,226,0.75); font-size: 0.97rem; line-height: 1.55; }
+
+@media (max-width: 768px) {
+  .band-inner { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+/* ===== Contact ===== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.contact-block {
+  padding: 1.25rem 0;
+  border-bottom: 2px dashed var(--line);
+}
+.contact-block:last-child { border-bottom: none; }
+.contact-label {
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange-deep);
+  margin-bottom: 0.5rem;
+}
+.contact-value {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.contact-value a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 3px solid var(--yellow);
+  transition: border-color 0.15s;
+}
+.contact-value a:hover { border-color: var(--orange-deep); }
+.hours-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 1rem;
+}
+.hours-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+}
+.hours-list .day { color: var(--ink-soft); font-weight: 500; }
+.hours-list .time { font-weight: 600; }
+.hours-list .closed { color: var(--orange-deep); font-weight: 700; }
+
+.map-embed {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  border: 3px solid var(--ink);
+  border-radius: 4px;
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.map-embed iframe { width: 100%; height: 100%; border: 0; }
+
+@media (max-width: 768px) {
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== Footer ===== */
+footer {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 3rem 1.5rem 2rem;
+  border-top: 4px solid var(--yellow);
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+.footer-brand {
+  font-family: 'Bungee', sans-serif;
+  font-size: 1.2rem;
+  color: var(--yellow);
+}
+.footer-meta {
+  font-size: 0.9rem;
+  opacity: 0.75;
+  text-align: right;
+  line-height: 1.5;
+}
+.footer-meta a { color: var(--yellow); text-decoration: none; font-weight: 600; }
+.footer-meta a:hover { color: var(--cream); }
+
+@media (max-width: 768px) {
+  nav ul { display: none; }
+  .nav-wrap { padding: 0.85rem 1rem; }
+  .brand-text .top { font-size: 0.95rem; }
+  .brand-text .bot { font-size: 0.6rem; }
+  .brand-flag { width: 36px; height: 36px; }
+  .hero { padding: 3rem 1.25rem 3.5rem; }
+  .hero-meta { gap: 1.5rem; }
+  section.container { padding: 3.5rem 1.25rem; }
+  .band { padding: 3.5rem 1.25rem; }
+  footer { padding: 2.5rem 1.25rem 1.5rem; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .footer-meta { text-align: left; }
+  .service-card { box-shadow: 3px 3px 0 var(--ink); }
+  .map-embed { box-shadow: 4px 4px 0 var(--ink); }
+}
+
+/* Entrance animations */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-eyebrow, .hero h1, .hero-sub, .hero-tagline, .hero-actions, .hero-meta {
+    opacity: 0;
+    animation: rise 0.7s ease forwards;
+  }
+  .hero-eyebrow { animation-delay: 0.05s; }
+  .hero h1 { animation-delay: 0.15s; }
+  .hero-sub { animation-delay: 0.3s; }
+  .hero-tagline { animation-delay: 0.4s; }
+  .hero-actions { animation-delay: 0.5s; }
+  .hero-meta { animation-delay: 0.65s; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- Utility bar -->
+<div class="utility">
+  <a href="tel:2504727433">📞 (250) 472-7433</a>
+  <span class="sep">|</span>
+  <a href="mailto:ryderauto@shaw.ca">ryderauto@shaw.ca</a>
+  <span class="sep">|</span>
+  <span>608 Esquimalt Rd</span>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="brand">
+      <span class="brand-flag"></span>
+      <span class="brand-text">
+        <span class="top">RYDER AUTOMOTIVE</span>
+        <span class="bot">AND DETAILING</span>
+      </span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="tel:2504727433" class="cta-call">Call Now</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">AUTO REPAIR · DETAILING · POLISHING</div>
+    <h1>
+      <span class="stack">Ride with</span>
+      <span class="stack cream-stroke">ease of mind.</span>
+    </h1>
+    <p class="hero-tagline">"We'll get you riding with ease of mind."</p>
+    <p class="hero-sub">Trusted auto repair and detailing on Esquimalt Road in Victoria, BC. Honest diagnostics, quality work, and a shine that turns heads when you drive away.</p>
+    <div class="hero-actions">
+      <a href="tel:2504727433" class="btn-primary">Call (250) 472-7433</a>
+      <a href="#services" class="btn-secondary">See our services</a>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Location</span>
+        <span class="meta-value">608 Esquimalt Rd</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Hours</span>
+        <span class="meta-value">Mon-Fri · 8am-5pm</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Local since</span>
+        <span class="meta-value">Day one</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Checkered transition -->
+<div class="checker-strip"></div>
+
+<!-- Services -->
+<section class="container" id="services">
+  <div class="section-eyebrow">What we do</div>
+  <h2 class="section-title">Repair. Detail. Polish.</h2>
+  <p class="section-intro">From engine work to that showroom shine — we handle the full range. If you're not sure what your car needs, call us. We'll take a look and tell you straight.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <h3>Auto Repair</h3>
+      <p>Brakes, oil changes, tune-ups, diagnostics. The full range of mechanical work, done honestly.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <h3>Detailing</h3>
+      <p>Interior and exterior detailing. Deep clean, condition, restore. Your car back to feeling new inside and out.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <h3>Polishing</h3>
+      <p>Hand and machine polishing. Cut, polish, finish. Bring back the depth and shine of the original paint.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <h3>Diagnostics</h3>
+      <p>Check engine light? Strange noise? Won't start in the cold? Proper diagnostics before any repairs.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">05</span>
+      <h3>Brakes</h3>
+      <p>Pads, rotors, calipers, lines, fluid flushes. We tell you what needs doing now, and what can wait.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">06</span>
+      <h3>Tune-Ups</h3>
+      <p>Spark plugs, ignition coils, filters, throttle body cleaning. Restore the responsiveness your car had new.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">07</span>
+      <h3>Suspension & Steering</h3>
+      <p>Struts, shocks, control arms, tie rods, alignments. If your car pulls, bounces, or sounds wrong — bring it in.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">08</span>
+      <h3>Pre-Purchase Inspections</h3>
+      <p>Thinking about buying used? Bring it to us first. A full inspection could save you thousands.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Why us band -->
+<section class="band" id="why">
+  <div class="band-inner">
+    <div>
+      <div class="section-eyebrow">The Ryder difference</div>
+      <h2 class="section-title">Why your neighbours keep coming back.</h2>
+      <p class="section-intro">Anyone can swap parts. What you actually want is a shop that tells you the truth about what your car needs — and makes it look good when it leaves.</p>
+    </div>
+    <ul class="values-list">
+      <li>
+        <span class="value-mark">1</span>
+        <div class="value-text">
+          <strong>No upselling</strong>
+          <span>If you came in for an oil change, you'll leave with an oil change. We'll flag what needs attention — not pressure you on it.</span>
+        </div>
+      </li>
+      <li>
+        <span class="value-mark">2</span>
+        <div class="value-text">
+          <strong>Honest quotes</strong>
+          <span>You get a clear estimate before we touch anything. No surprise charges. No mystery line items.</span>
+        </div>
+      </li>
+      <li>
+        <span class="value-mark">3</span>
+        <div class="value-text">
+          <strong>Quality parts & products</strong>
+          <span>OEM where it matters, quality aftermarket where it makes sense. Pro-grade detailing products. We'll explain — you choose.</span>
+        </div>
+      </li>
+      <li>
+        <span class="value-mark">4</span>
+        <div class="value-text">
+          <strong>Same hands, every visit</strong>
+          <span>The mechanic who saw your car last time is the one who sees it next time. Continuity matters.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="container" id="contact">
+  <div class="section-eyebrow">Get in touch</div>
+  <h2 class="section-title">Stop by, call, or email.</h2>
+  <p class="section-intro">The shop is at 608 Esquimalt Road in Vic West. Easy parking, easy access from anywhere in Greater Victoria.</p>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-block">
+        <div class="contact-label">Phone</div>
+        <div class="contact-value"><a href="tel:2504727433">(250) 472-7433</a></div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-label">Email</div>
+        <div class="contact-value"><a href="mailto:ryderauto@shaw.ca">ryderauto@shaw.ca</a></div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-label">Address</div>
+        <div class="contact-value">608 Esquimalt Rd<br/>Victoria, BC V9A 3L4</div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-label">Hours</div>
+        <ul class="hours-list">
+          <li><span class="day">Monday</span><span class="time">8:00 am – 5:00 pm</span></li>
+          <li><span class="day">Tuesday</span><span class="time">8:00 am – 5:00 pm</span></li>
+          <li><span class="day">Wednesday</span><span class="time">8:00 am – 5:00 pm</span></li>
+          <li><span class="day">Thursday</span><span class="time">8:00 am – 5:00 pm</span></li>
+          <li><span class="day">Friday</span><span class="time">8:00 am – 5:00 pm</span></li>
+          <li><span class="day">Saturday</span><span class="closed">Closed</span></li>
+          <li><span class="day">Sunday</span><span class="closed">Closed</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="map-embed">
+      <iframe
+        src="https://www.google.com/maps?q=608+Esquimalt+Rd,+Victoria,+BC&output=embed"
+        loading="lazy"
+        title="Map to Ryder Automotive and Detailing, 608 Esquimalt Rd, Victoria BC"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">RYDER AUTOMOTIVE AND DETAILING</div>
+    <div class="footer-meta">
+      608 Esquimalt Rd · Victoria BC V9A 3L4<br/>
+      <a href="tel:2504727433">(250) 472-7433</a> · <a href="mailto:ryderauto@shaw.ca">ryderauto@shaw.ca</a><br/>
+      © <span id="year"></span> Ryder Automotive and Detailing
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
